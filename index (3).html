@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<!--
+  ALEX'S STUDIO: single-file portfolio.
+  Everything (styles, scripts, content) lives in this one file.
+  To edit text, artworks, collections, journal entries or contact settings,
+  search for "CONTENT FILE" below and edit that block only.
+  Pages are addresses inside this file: #/portfolio, #/collections,
+  #/collection?id=2, #/about, #/process, #/journal, #/journal?post=first-light, #/contact.
+  Image paths like assets/artworks/artwork-1.jpg load if you upload an assets/ folder
+  next to this file; until then a generated placeholder is shown.
+-->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alex’s Studio</title><meta name="description" content="Alex’s Studio — an artist portfolio presented as a handcrafted art album.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Base layout, navigation, pages. */
+:root{--ivory:#0f1b33;--cream:#1b2c4f;--beige:#37497033;--char:#e9e4d4;--brown:#d2b06f;--grey:#9fabc4}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--noise),var(--ivory);color:var(--char);font:400 1rem/1.7 Jost,system-ui,sans-serif;transition:opacity .4s,filter .4s}body.leave{opacity:0;filter:blur(6px)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}a{color:inherit}h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.1}
+:focus-visible{outline:2px solid var(--brown);outline-offset:3px}.skip{position:absolute;left:-999px;z-index:999;background:#fff;padding:.5em}.skip:focus{left:0}
+#nav{position:fixed;top:0;left:0;right:0;z-index:100;height:60px;padding:0 clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;background:rgba(15,27,51,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(233,228,212,.12)}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#f1e6cf}
+.logo svg{width:40px;height:40px;flex:none;display:block;transition:transform .5s cubic-bezier(.3,.7,.2,1)}.logo:hover svg{transform:rotate(-8deg) scale(1.06)}
+.lg-t{display:flex;flex-direction:column;gap:.32rem;line-height:1}.lg-n{font:700 1.4rem/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.07em;text-transform:uppercase;text-rendering:geometricPrecision;color:#f1e6cf}
+.lg-s{font:500 .56rem/1 Jost,sans-serif;letter-spacing:.62em;text-transform:uppercase;color:#d9b866;padding-left:.12rem}
+@media(max-width:420px){.logo svg{width:34px;height:34px}.lg-n{font-size:1.15rem}.lg-s{letter-spacing:.45em}}#links{display:flex;gap:clamp(14px,2.2vw,32px)}
+#links a{position:relative;text-decoration:none;font-size:.78rem;letter-spacing:.16em;padding:.3em 0}#links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}#links a:hover::after,#links a[aria-current]::after{transform:scaleX(1)}
+.burger{display:none;width:44px;height:44px;position:relative}.burger i{position:absolute;left:11px;right:11px;height:1.5px;background:currentColor;transition:.3s}.burger i:first-child{top:18px}.burger i:last-child{top:25px}.burger[aria-expanded=true] i:first-child{top:21px;transform:rotate(45deg)}.burger[aria-expanded=true] i:last-child{top:21px;transform:rotate(-45deg)}
+.scene{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;--ph:min(60vh,600px);--pw:min(41vw,calc(var(--ph)*.74))}.scene .stage{inset:72px 0 0}
+.intro{position:absolute;z-index:5;top:80px;left:0;right:0;text-align:center;color:#f5e6c8;text-shadow:0 2px 14px #000b;pointer-events:none;transition:opacity .6s;padding:0 16px}.intro h1{font-size:clamp(1.7rem,4vw,2.9rem);letter-spacing:.22em;text-transform:uppercase}.intro p{font:italic 1.15rem 'Cormorant Garamond',serif;margin-top:.4em}.scene:has(.stage.o) .intro{opacity:0}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}.cover h1{text-transform:uppercase}
+main#app{min-height:60vh}.sec,.ph,.filters,.mason,.cgrid,.mag,.ws,.tl,.jl,.post,.cwrap,.count,.back{width:min(1180px,100% - 2rem);margin-inline:auto}
+.ph{padding:clamp(100px,16vh,150px) 0 2.5rem}.ph h1{font-size:clamp(2.6rem,7vw,5.2rem)}.ph p{font:italic 1.3rem 'Cormorant Garamond',serif;color:var(--grey);margin-top:.5rem}
+main#app>.sec:first-child{margin-top:0}.sec{padding:clamp(3rem,8vw,6rem) 0}.two{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.two .print,.feat .print,.cgrid .print,.ws .print,.jl .print,.tl .print,.mag .print,.post .print{--w:100%}.lead{font:400 1.45rem/1.5 'Cormorant Garamond',serif;margin:1rem 0 1.5rem}.st{font-size:clamp(2rem,4vw,3rem);margin-bottom:2rem}
+.btn{display:inline-block;padding:.9em 2em;border:1px solid var(--char);text-decoration:none;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;transition:.3s;background:none}.btn:hover{background:var(--char);color:var(--ivory)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;align-items:start}.feat .print:nth-child(2){margin-top:3rem}.cta{text-align:center}.cta h2{font-size:clamp(2rem,5vw,3.6rem);margin:.3rem 0 1.5rem}
+.hand,.big{font:500 1.5rem Caveat,cursive;color:var(--brown)}.quote{font:italic 600 1.9em/1.25 'Cormorant Garamond',serif;text-align:center}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}.filters button{padding:.4em 1.1em;border:1px solid rgba(233,228,212,.3);border-radius:99px;font-size:.78rem;letter-spacing:.1em;transition:.3s}.filters button[aria-pressed=true],.filters button:hover{background:var(--char);color:var(--ivory)}
+.mason{columns:3 280px;column-gap:1.6rem;padding-bottom:4rem}.m{color:#3a2c22;break-inside:avoid;margin-bottom:1.6rem;background:#fcfaf4;padding:.6rem .6rem 0;box-shadow:0 1px 2px #0004,0 .5rem 1rem -.4rem #3a2c2266;cursor:zoom-in;transition:transform .4s,box-shadow .4s}.m:hover,.m:focus-visible{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 1px 2px #0003,0 1.2rem 1.6rem -.5rem #3a2c2288}
+.mi img,.mi svg{display:block;width:100%;height:auto}.m figcaption{max-height:0;opacity:0;overflow:hidden;padding:0 .1em;transition:.35s}.m:hover figcaption,.m:focus-visible figcaption{max-height:3em;opacity:1;padding:.4em .1em}
+@media(hover:none){.m figcaption{max-height:3em;opacity:1;padding:.4em .1em}}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:3rem;padding-bottom:5rem}.ccard{text-decoration:none;display:block}.ccard p{margin-top:1rem;color:var(--grey)}.stack{position:relative}.stack::after{content:"";position:absolute;inset:0;background:#fcfaf4;box-shadow:0 1px 3px #0006;transform:rotate(3deg);z-index:-1;transition:transform .4s}.ccard:hover .stack::after{transform:rotate(6deg) translateX(8px)}.ccard:hover .stack{transform:translateY(-6px)}
+.count,.back{color:var(--grey)}.back{padding:1rem 0 4rem}.mag{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:start}.cols h3{font-size:1.6rem;margin:1.6rem 0 .3rem}.drop::first-letter{font-size:4.2rem;float:left;line-height:.8;padding:.08em .1em 0 0}blockquote{font:italic 1.7rem/1.3 'Cormorant Garamond',serif;border-left:2px solid var(--brown);padding-left:1.2rem;margin:1.8rem 0}
+.tags{list-style:none;padding:0;display:flex;gap:.5rem;flex-wrap:wrap}.tags li{padding:.2em .9em;background:var(--cream);border-radius:99px;font-size:.85rem}.ws{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;padding-bottom:5rem}
+.tl{list-style:none;padding:0 0 5rem;position:relative}.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--beige)}.tl li{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;padding:2rem 0}.tl li:nth-child(even) .tx{order:2}.tl small{font-size:.75rem;letter-spacing:.2em;color:var(--brown)}.tl h3{font-size:2.2rem;margin:.2rem 0}
+.jl{display:grid;gap:3rem;padding-bottom:5rem}.je{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center;text-decoration:none}.je h3{font-size:2.2rem}.je small,.post small{color:var(--brown);letter-spacing:.15em}.post{max-width:740px;padding:130px 0 5rem}.post h1{font-size:clamp(2.4rem,6vw,4rem);margin:.4rem 0 2rem}.post p{margin-top:1.2rem;font-size:1.1rem}.post .print{margin-bottom:1rem}
+.cwrap{display:grid;grid-template-columns:1.3fr 1fr;gap:4rem;padding-bottom:6rem}form{display:grid;gap:1.2rem}label{display:grid;gap:.3rem;font-size:.78rem;letter-spacing:.15em}input,select,textarea{font:1rem Jost,sans-serif;padding:.8em;border:1px solid rgba(233,228,212,.3);background:rgba(255,255,255,.06);color:var(--char);letter-spacing:0}form .btn{justify-self:start}#fs.err{color:#9a2f2f}#fs.ok{color:#2f6b3a}.big{font-size:2.2rem;display:block}.soc{list-style:none;padding:0;margin-top:1rem}
+#foot{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;padding:2rem clamp(16px,4vw,48px);background:#0a1325;color:#aab4cc;font-size:.85rem}#foot a{text-decoration:none}#foot a:hover{text-decoration:underline}
+#viewer{position:fixed;inset:0;z-index:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:4vh 5vw;color:#f5e6c8}#viewer[hidden]{display:none}.vb{position:absolute;inset:0;background:rgba(7,13,30,.94);backdrop-filter:blur(6px)}.vfig,.vinfo,.vn,.vx{position:relative}.vfig{--w:auto;margin:0;transform:rotate(-.6deg);padding-bottom:3.2%}.vimg img,.vimg svg{display:block;max-height:68vh;max-width:84vw;width:auto;height:auto}.vimg svg{width:min(84vw,54vh);aspect-ratio:4/5}
+.vinfo{text-align:center;max-width:34em}.vinfo h2{font-size:2rem;margin:.2rem 0}.vinfo small{letter-spacing:.2em;opacity:.7}.vx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:18px;font-size:2.2rem}.vn{position:absolute;top:50%;font-size:3rem;padding:.3em;z-index:2}.vpv{left:8px}.vnx{right:8px}
+/* Album: paper, covers, page turning. */
+
+:root{--ph:min(74vh,680px);--pw:min(41vw,calc(var(--ph)*.74));--u:1.1px;--ease:cubic-bezier(.645,.045,.355,1);
+--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+--wood:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='500'><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='4' seed='3'/><feColorMatrix values='0 0 0 0 .07 0 0 0 0 .14 0 0 0 0 .3 0 0 0 1.3 -.3'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>")}
+
+
+.desk{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(20,10,4,.65)),var(--wood),linear-gradient(100deg,#20345f,#142444 50%,#1b2d54)}
+.light{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:soft-light;background:repeating-linear-gradient(105deg,rgba(200,220,255,.5) 0 7%,transparent 7% 19%);filter:blur(26px);animation:sun 18s ease-in-out infinite alternate}
+@keyframes sun{from{transform:translateX(-4%);opacity:.55}to{transform:translateX(5%);opacity:.9}}
+.stage{position:absolute;inset:0;display:grid;place-items:center;perspective:1900px;overflow:hidden;touch-action:pan-y}
+.tilt{will-change:transform}
+.book{position:relative;width:calc(var(--pw)*2);height:var(--ph);perspective:2800px;transform:translateX(-25%);transition:transform 1s var(--ease)}
+.leaf{position:absolute;left:50%;top:0;width:var(--pw);height:var(--ph);transform-origin:left center;transform-style:preserve-3d;transition:transform 1.1s var(--ease)}
+.leaf.fl{transform:rotateY(-180deg)}
+.leaf.tn{animation:cast 1.1s ease-in-out}
+@keyframes cast{50%{box-shadow:-2em 0 5em rgba(30,15,5,.45)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;cursor:pointer}
+.face.b{transform:rotateY(180deg);border-radius:3px 0 0 3px}.face.f{border-radius:0 3px 3px 0}
+.face::before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(90deg,rgba(40,24,10,.34),rgba(40,24,10,.08) 7%,transparent 16%,transparent 94%,rgba(255,255,255,.28))}
+.face.b::before{background:linear-gradient(270deg,rgba(40,24,10,.34),rgba(40,24,10,.08) 7%,transparent 16%,transparent 94%,rgba(255,255,255,.28))}
+.face::after{content:"";position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(30,15,5,.4),transparent 50%,rgba(255,255,255,.3))}
+.tn .face::after{animation:sh 1.1s}@keyframes sh{50%{opacity:1}}
+.tn .face{animation:bend 1.1s}.tn .face.b{animation:bendb 1.1s}
+@keyframes bend{50%{transform:skewY(-2.2deg) scaleX(.97)}}@keyframes bendb{0%,100%{transform:rotateY(180deg)}50%{transform:rotateY(180deg) skewY(2.2deg) scaleX(.97)}}
+.bd{position:absolute;top:-2.4%;height:104.8%;width:calc(var(--pw) + 16px);background:var(--noise),radial-gradient(at 30% 20%,#2a4272,#0d1a36 75%);z-index:0;box-shadow:0 1.2em 2.4em rgba(10,4,0,.5),0 .2em .5em rgba(0,0,0,.4)}
+.bd.r{left:50%;border-radius:0 7px 7px 0}.bd.l{left:calc(50% - var(--pw) - 16px);border-radius:7px 0 0 7px;opacity:0;transition:opacity .6s}
+.open .bd.l{opacity:1}
+.bd.r i{position:absolute;right:6%;bottom:5%;font:italic 1.3em 'Cormorant Garamond';color:#d9b866;opacity:0;transition:opacity .6s .6s;letter-spacing:.3em}.end .bd.r i{opacity:1}
+.stk{position:absolute;top:1%;height:98%;background:repeating-linear-gradient(90deg,#f6eddb 0 1px,#d6c8aa 1px 2px);z-index:0;transition:width .9s var(--ease),left .9s var(--ease)}
+.stk.r{left:calc(50% + var(--pw));width:calc(var(--rem)*var(--u));box-shadow:inset 3px 0 4px rgba(0,0,0,.2)}
+.stk.l{left:calc(50% - var(--pw) - var(--fl)*var(--u));width:calc(var(--fl)*var(--u))}
+.rib{position:absolute;left:calc(50% + var(--pw)*.78);top:calc(var(--ph)*.9);width:calc(var(--pw)*.05);height:calc(var(--ph)*.2);background:linear-gradient(90deg,#7a1f2b,#a53345 50%,#6c1824);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);z-index:400;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s .8s;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.4))}
+.open .rib{opacity:1;pointer-events:auto}.end .rib{opacity:0;pointer-events:none}
+.cover{inset:-2.4% -3.4% -2.4% 0;border-radius:2px 8px 8px 2px;color:#e6d4a3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;text-align:center;
+background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 1px,transparent 1px 3px),radial-gradient(120% 90% at 30% 20%,#2f4678,#0f1d3c 70%);
+box-shadow:3px 3px 0 #0a1328,6px 6px 0 #08101f,12px 14px 26px rgba(0,0,0,.5);font-size:calc(var(--pw)/17)}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7%;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.12) 55%,rgba(255,255,255,.08) 60%,rgba(0,0,0,.28));border-right:1px solid rgba(0,0,0,.4)}
+.cover::after{inset:3.5% 4% 3.5% 11%;border:1px solid rgba(214,180,100,.35);opacity:1;background:none!important;animation:none!important}
+.cover h1{font-weight:600;font-size:1.9em;letter-spacing:.22em;line-height:1.3;background:linear-gradient(100deg,#a8823a,#f3dc9a 45%,#b68c3e 70%,#e8cd84);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
+.cover p{font-style:italic;letter-spacing:.14em;opacity:.8;font-size:.9em}
+.emb{width:5.2em;height:5.2em;border-radius:50%;display:grid;place-items:center;font:600 2.4em 'Cormorant Garamond';color:#2a3f70;background:radial-gradient(#2b4072,#1c2d57);text-shadow:0 1px 0 rgba(255,255,255,.18),0 -1px 1px rgba(0,0,0,.7);box-shadow:inset 0 2px 5px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.12)}
+.pg{position:absolute;inset:0;background:var(--noise),var(--tint);color:var(--ink);font-size:max(9px,calc(var(--pw)/26));display:flex;flex-direction:column;justify-content:center;gap:3.5%;padding:8% 9% 11%;overflow:hidden}
+.t0{--tint:#f4ece0;--ink:#3a2c22;--ac:#8a5a3b}.t1{--tint:#f7e9df;--ink:#3a2c22;--ac:#b4533c}.t2{--tint:#eef0e2;--ink:#2f3a2c;--ac:#5f6b4a}.t3{--tint:#ecebe7;--ink:#2d3036;--ac:#4a4f57}.t4{--tint:#f8f5ef;--ink:#4a4036;--ac:#9a8f80}.t5{--tint:#0d1530;--ink:#e9dcb8;--ac:#c9a24a}
+.pn{position:absolute;bottom:4.5%;left:0;right:0;text-align:center;font:500 .7em Jost,sans-serif;letter-spacing:.3em;opacity:.55}
+.print{position:relative;width:var(--w,70%);margin:0 auto;background:#fcfaf4;padding:3.2% 3.2% 0;transform:rotate(var(--r,0deg));box-shadow:0 1px 1px rgba(0,0,0,.3),0 .4em .9em -.2em rgba(40,25,10,.4);transition:transform .35s,box-shadow .35s;cursor:zoom-in;color:#3a2c22}
+.print:hover{transform:translateY(-.35em) rotate(var(--r,0deg)) scale(1.015);box-shadow:0 1px 1px rgba(0,0,0,.2),0 1em 1.5em -.3em rgba(40,25,10,.5)}
+.print.rt{margin-right:5%}
+.img{position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.img.p{aspect-ratio:4/5}.img.l{aspect-ratio:5/4}.img.s{aspect-ratio:1}
+.img svg{width:100%;height:100%;display:block}.img::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.22),transparent 35%,transparent 70%,rgba(0,0,0,.08));pointer-events:none}
+figcaption{display:flex;justify-content:space-between;gap:.6em;align-items:baseline;padding:.45em .1em .5em;font:500 1em Caveat,cursive;line-height:1.1}figcaption span{font:500 .7em Jost,sans-serif;letter-spacing:.1em;opacity:.6}
+.tp::before{content:"";position:absolute;top:-.8em;left:50%;width:4.2em;height:1.5em;margin-left:-2.1em;transform:rotate(-3deg);background:rgba(232,214,160,.72);box-shadow:0 1px 2px rgba(0,0,0,.2);z-index:2;clip-path:polygon(0 8%,4% 0,8% 10%,100% 0,100% 100%,96% 90%,92% 100%,0 92%)}
+.pc::before,.pc::after{content:"";position:absolute;width:1.5em;height:1.5em;background:#6a4a32;z-index:2}.pc::before{left:-.1em;top:-.1em;clip-path:polygon(0 0,100% 0,0 100%)}.pc::after{right:-.1em;bottom:-.1em;clip-path:polygon(100% 100%,100% 0,0 100%)}
+.note{position:absolute;right:-2%;top:-1.5em;transform:rotate(4deg);font:500 1.05em Caveat,cursive;color:var(--ac);white-space:nowrap;z-index:3}.t5 .note{color:#f0d98c}
+.row{display:flex;justify-content:space-around;gap:3%}
+.dvi{position:absolute;inset:6%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.8em;padding:8%}
+.dvi small{font:500 .65em Jost,sans-serif;letter-spacing:.35em;text-transform:uppercase;opacity:.7}
+.rn{font:400 5.5em/1 'Cormorant Garamond';color:var(--ac)}.dvi h2{font-weight:600;font-size:2.1em;line-height:1.1;letter-spacing:.04em}.dvi hr{width:30%;border:0;border-top:1px solid var(--ac)}.dvi p{font-style:italic;font-size:1.15em;opacity:.8}
+.dv.t0 .dvi{box-shadow:inset 0 0 0 1px var(--ac),inset 0 0 0 .5em var(--tint),inset 0 0 0 calc(.5em + 1px) var(--ac)}
+.dv.t1 .dvi{background:radial-gradient(circle at 18% 14%,#d4684a55 0 20%,transparent 20.5%),radial-gradient(circle at 88% 92%,#8e3b4655 0 28%,transparent 28.5%),radial-gradient(circle at 70% 25%,#f2c9a799 0 9%,transparent 9.5%)}
+.dv.t2 .dvi{background:repeating-linear-gradient(180deg,transparent 0 1.3em,#5f6b4a24 1.3em calc(1.3em + 1px));-webkit-mask:linear-gradient(transparent,#000 40%);mask:none}
+.dv.t3 .dvi{background:repeating-linear-gradient(90deg,#4a4f5720 0 1px,transparent 1px 3.2em);border-top:.5em solid var(--ac)}
+.dv.t4 h2{font-weight:400;font-size:1.6em;letter-spacing:.3em}.dv.t4 .rn{font-size:.9em;letter-spacing:.2em}
+.dv.t5 .dvi{box-shadow:inset 0 0 0 1px #c9a24a,inset 0 0 0 .4em #0d1530,inset 0 0 0 calc(.4em + 1px) #c9a24a77}.dv.t5 h2,.dv.t5 .rn{background:linear-gradient(100deg,#a8823a,#f3dc9a 50%,#b68c3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ct{font-weight:600;font-size:1.7em;letter-spacing:.06em;text-align:center}
+.toc{list-style:none;padding:0;display:flex;flex-direction:column;gap:.9em}
+.toc li{display:flex;align-items:baseline;gap:.6em;cursor:pointer;font-size:1.1em}.toc li:hover em{color:var(--ac)}.toc span{width:2.2em;color:var(--ac)}.toc u{flex:1;border-bottom:1px dotted currentColor;opacity:.4}.toc b{font:500 .65em Jost,sans-serif;letter-spacing:.15em}
+.hand{font:500 1.25em/1.3 Caveat,cursive;color:var(--ac);text-align:center}.body{line-height:1.5;font-size:1.1em;text-align:left}
+.lnk{font:500 .7em Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid var(--ac);padding-bottom:.2em;margin-top:1em}
+.stage .hint{position:absolute;left:0;right:0;bottom:calc(88px + env(safe-area-inset-bottom,0px));text-align:center;font:500 .72rem Jost,sans-serif;letter-spacing:.55em;color:#f5e6c8;text-shadow:0 1px 6px #000;animation:pu 2.6s infinite;transition:opacity .5s;pointer-events:none}
+@keyframes pu{50%{opacity:.35}}.stage.o .hint{opacity:0;animation:none}
+.hud{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:.4em;padding:.3em .5em;background:rgba(8,16,36,.82);backdrop-filter:blur(8px);border-radius:99px;color:#f1e6cf;font:500 .7rem Jost,sans-serif;letter-spacing:.14em;box-shadow:0 6px 20px #0007;white-space:nowrap}
+.hud button{padding:.5em 1em;border-radius:99px;font:inherit;font-size:1.05rem;line-height:1}.hud #ix{font-size:.7rem;letter-spacing:.2em}.hud button:hover,.hud button:focus-visible{background:rgba(255,255,255,.14);outline:0}.hud span{min-width:9em;text-align:center;opacity:.8}
+@media(max-width:760px){:root{--ph:min(70vh,640px);--pw:min(84vw,calc(var(--ph)*.74));--u:.5px}
+.stk.l,.bd.l{display:none}.leaf.fl{opacity:0;pointer-events:none;transition:transform 1.1s var(--ease),opacity .05s 1s}.hud span{min-width:6em}.brand{display:none}.pg{padding:7% 8% 11%}}
+/* Reveals, loader, motion preferences. */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.reveal .img,.reveal .mi{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.65,0,.35,1) .1s}.reveal.in .img,.reveal.in .mi{clip-path:inset(0)}
+#loader{position:fixed;inset:0;z-index:2000;background:#0b1630;display:grid;place-items:center;transition:opacity 1s}#loader.done{opacity:0;pointer-events:none}#loader svg{width:min(80vw,520px)}
+#loader svg{width:auto}.lg{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.1rem;padding:0 16px}
+.lg svg{width:clamp(96px,22vw,132px);height:auto;overflow:visible}.lgd{fill:none;stroke:#e8cd84;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:lgdraw 1.1s cubic-bezier(.6,0,.3,1) .25s forwards}
+.lgr{fill:none;stroke:#d9b866;stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;animation:lgdraw 1.3s ease forwards}.lgr2{stroke-width:.7;opacity:.55;animation-delay:.15s}
+@keyframes lgdraw{to{stroke-dashoffset:0}}
+.lgn{font:700 clamp(2rem,8vw,3.3rem)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.3em;margin-right:-.3em;color:#f1e6cf;text-rendering:geometricPrecision;opacity:0;transform:translateY(8px);animation:lgin .8s ease 1s forwards}
+.lgs{font:500 clamp(.7rem,2.4vw,.9rem)/1 Jost,sans-serif;letter-spacing:.7em;margin-right:-.7em;color:#d9b866;opacity:0;animation:lgin .8s ease 1.3s forwards}
+@keyframes lgin{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.reveal .img,.reveal .mi{clip-path:none}.light,#dust{display:none}}
+/* Tablet and mobile. */
+@media(max-width:860px){.burger{display:block}#links{position:fixed;top:60px;left:0;right:0;flex-direction:column;gap:0;background:var(--ivory);padding:.5rem 1.5rem 1.5rem;transform:translateY(-130%);transition:transform .4s;border-bottom:1px solid #0002;z-index:-1}#links.open{transform:none}#links a{padding:.9em 0;font-size:.9rem}
+.two,.mag,.cwrap,.je{grid-template-columns:1fr;gap:2rem}.feat,.ws{grid-template-columns:1fr}.feat .print:nth-child(2){margin-top:0}.tl::before{left:12px}.tl li{grid-template-columns:1fr;gap:1.2rem;padding-left:2rem}.tl li:nth-child(even) .tx{order:0}}
+@media(max-width:760px){.scene{--ph:min(62vh,560px);--pw:min(84vw,calc(var(--ph)*.74))}.intro{top:72px}.intro p{font-size:1rem}}
+[hidden]{display:none!important}
+</style></head>
+<body data-page="home">
+<script>(function(){var p=location.hash.replace(/^#\/?/,'').split('?')[0];document.body.dataset.page=['portfolio','collections','collection','about','process','journal','contact'].indexOf(p)>-1?p:'home'})()</script>
+<section class="scene" aria-label="The album"><div class="desk"></div><div class="light"></div><canvas id="dust" aria-hidden="true"></canvas>
+<div class="intro"><h1 id="sh"></h1><p id="st"></p></div>
+<main class="stage" id="stage"><div class="tilt" id="tilt"><div class="book" id="book"></div></div><p class="hint">OPEN THE ALBUM</p></main>
+<nav class="hud" aria-label="Album controls"><button id="pv" aria-label="Previous page">‹</button><button id="ix">CONTENTS</button><span id="ct"></span><button id="nx" aria-label="Next page">›</button></nav></section>
+
+<main id="app"></main>
+
+<script>
+/* ============================================================
+   ALEX'S STUDIO — CONTENT FILE. Edit only this file for text/images.
+   ============================================================ */
+const SITE_CONTENT = {
+  // ARTIST: name, brand, tagline, bio, contact + social links (add/remove any)
+  artist: {
+    name: "Alex", brand: "Alex’s Studio",
+    tagline: "An exploration of art, imagination and visual storytelling.",
+    bio: "Write your short artist introduction here. It appears on the home page.",
+    email: "hello@example.com",
+    social: { Instagram: "https://instagram.com/yourprofile", Behance: "https://behance.net/yourprofile" }
+  },
+  // Menu labels and files
+  nav: [["Home","index.html"],["Portfolio","portfolio.html"],["Collections","collections.html"],["About","about.html"],["Process","process.html"],["Journal","journal.html"],["Contact","contact.html"]],
+  // CATEGORIES: an artwork's "category" must match one of these (max 6)
+  categories: ["Photography","Abstract Art","Nature","Architecture","Digital Art","Experiments"],
+  // ARTWORKS: put the file in assets/artworks/ and add one object. Until the file exists a generated placeholder shows.
+  // Fields: id (unique number), title, category, image, description, featured (true = home page), note (optional handwritten note in the album)
+  artworks: [
+    { id:1, title:"Morning Over Kinari", category:"Photography", image:"assets/artworks/artwork-1.jpg", description:"Ridgelines surfacing from the mist just before sunrise.", featured:true, note:"first light, 5:40am" },
+    { id:2, title:"Slow Bloom", category:"Abstract Art", image:"assets/artworks/artwork-2.jpg", description:"Layers of pigment drifting like ink in water.", featured:true },
+    { id:3, title:"Pine & Fog", category:"Nature", image:"assets/artworks/artwork-3.jpg", description:"A forest edge dissolving into morning." },
+    { id:4, title:"Arcade at Noon", category:"Architecture", image:"assets/artworks/artwork-4.jpg", description:"Warm stone arches and a single shaft of light.", featured:true, note:"my favourite" },
+    { id:5, title:"Aureole", category:"Digital Art", image:"assets/artworks/artwork-5.jpg", description:"A halo built from concentric lines of light." },
+    { id:6, title:"One Circle, Slowly", category:"Experiments", image:"assets/artworks/artwork-6.jpg", description:"An experiment in how little a picture needs." },
+    { id:7, title:"Blue Hour Ridge", category:"Nature", image:"assets/artworks/artwork-7.jpg", description:"Four ridgelines fading into the last light." },
+    { id:8, title:"Concrete Cathedral", category:"Architecture", image:"assets/artworks/artwork-8.jpg", description:"Raw arches holding up the afternoon." },
+    { id:9, title:"Tidal Memory", category:"Abstract Art", image:"assets/artworks/artwork-9.jpg", description:"A slow tide of colour that never quite settles." },
+    { id:10, title:"Window, 6pm", category:"Photography", image:"assets/artworks/artwork-10.jpg", description:"Evening light crossing a quiet room." },
+    { id:11, title:"Signal Drift", category:"Digital Art", image:"assets/artworks/artwork-11.jpg", description:"Generative lines that wander and settle." },
+    { id:12, title:"Paper Weather", category:"Experiments", image:"assets/artworks/artwork-12.jpg", description:"Photographed paper, folded into small storms." }
+  ],
+  // COLLECTIONS: artworkIds lists artwork ids. The album builds one chapter per collection, in this order.
+  collections: [
+    { id:1, title:"Quiet Landscapes", description:"Mist, ridgelines and the hour before the day begins.", cover:"assets/collections/quiet-landscapes.jpg", artworkIds:[1,3,7,10] },
+    { id:2, title:"Colour Studies", description:"Pigment, light and digital drift.", cover:"assets/collections/colour-studies.jpg", artworkIds:[2,9,5,11] },
+    { id:3, title:"Structures & Light", description:"Arches, concrete and small experiments.", cover:"assets/collections/structures.jpg", artworkIds:[4,8,6,12] }
+  ],
+  about: {
+    photo: "assets/profile/alex.jpg",
+    quote: "Make the picture quiet enough that you can hear it.",
+    intro: "Write your biography here. Who you are, where you work, and what you make.",
+    philosophy: "Describe your artistic philosophy here.",
+    inspiration: "What inspires you? Places, people, books, light.",
+    statement: "Your personal statement goes here, short and honest.",
+    interests: ["Film photography","Walking","Printmaking","Architecture","Typography"],
+    workspace: [ { image:"assets/profile/desk.jpg", caption:"the desk" }, { image:"assets/profile/shelf.jpg", caption:"reference shelf" }, { image:"assets/profile/light.jpg", caption:"north light" } ]
+  },
+  // PROCESS: add or remove steps freely. image is optional.
+  process: [
+    { title:"Inspiration", text:"Where an idea first appears: a walk, a colour, a sentence.", image:"" },
+    { title:"Research", text:"Gathering references, visiting places, testing light.", image:"" },
+    { title:"Sketching", text:"Quick, rough drawings to find the composition.", image:"" },
+    { title:"Experimentation", text:"Trying materials, tools and mistakes.", image:"" },
+    { title:"Creation", text:"The slow work of making the piece.", image:"" },
+    { title:"Final artwork", text:"Printing, checking and signing the finished piece.", image:"" }
+  ],
+  // JOURNAL: each entry gets its own page (journal.html?post=slug). body = list of paragraphs.
+  journal: [
+    { slug:"first-light", title:"Chasing first light", date:"12 March 2026", image:"", excerpt:"Why I keep waking up at five.", body:["Write the story here.","Add as many paragraphs as you need."] },
+    { slug:"paper-experiments", title:"Folding paper into weather", date:"2 February 2026", image:"", excerpt:"Behind the scenes of a small experiment.", body:["Write your entry here."] },
+    { slug:"studio-update", title:"Studio update", date:"9 January 2026", image:"", excerpt:"What’s coming next.", body:["Project news goes here."] }
+  ],
+  // CONTACT: set formEndpoint to a Formspree / Getform / your own URL (POST JSON). Empty = form shows an honest "not connected" message.
+  contact: { formEndpoint: "", subjects: ["General enquiry","Project enquiry","Collaboration"] }
+};
+</script>
+<script>
+/* Shared helpers: placeholder art, artwork viewer, masonry. */
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];let gid=0;
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const DIM={p:[400,500],l:[500,400],s:[440,440]};
+const PAL=[['#dbe4f2','#8fa8d0','#4b6ba5','#1b2d57','#eef2f9'],['#f1d9c2','#d9895a','#7a5aa0','#1f2a55','#f6eadc'],['#d6e6ee','#8fb5c4','#4f7f94','#1f3d4f','#eaf2f4'],['#d3d8e2','#a3abbd','#5f6b8a','#232b44','#e9ebf1'],['#e8ecf4','#c9d2e4','#9aa8c6','#5f6f94','#f5f7fb'],['#0b1226','#16213f','#c9a96a','#f0dc9c','#7a6232']];
+function svgArt(a,asp){const[W,H]=DIM[asp],r=rng(a.seed*131),p=PAL[a.sec],id='g'+gid++,R=(m,x)=>m+r()*(x-m);let d='',b='';
+if(a.type=='abs'){d=`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="${p[4]}"/></linearGradient>`;b=`<rect width="${W}" height="${H}" fill="url(#${id})"/>`;
+for(let i=0;i<7;i++)b+=`<circle cx="${R(0,W)}" cy="${R(0,H)}" r="${R(.1,.34)*W}" fill="${p[1+i%3]}" opacity="${R(.5,.85)}" style="mix-blend-mode:multiply"/>`;
+b+=`<circle cx="${W*R(.3,.7)}" cy="${H*R(.3,.7)}" r="${W*.22}" fill="none" stroke="${p[3]}" stroke-width="1.5" opacity=".7"/>`}
+else if(a.type=='land'){d=`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[4]}"/><stop offset="1" stop-color="${p[0]}"/></linearGradient>`;b=`<rect width="${W}" height="${H}" fill="url(#${id})"/><circle cx="${R(.25,.75)*W}" cy="${H*.3}" r="${W*.1}" fill="#fff" opacity=".8"/>`;
+for(let k=0;k<4;k++){const y=H*(.46+k*.13);let pts=`0,${H} 0,${y}`;for(let i=1;i<=8;i++)pts+=` ${i*W/8},${y-R(0,H*(.2-k*.03))}`;b+=`<polygon points="${pts} ${W},${H}" fill="${p[Math.min(k+1,3)]}" opacity="${.5+k*.17}"/><rect y="${y}" width="${W}" height="${H*.1}" fill="#fff" opacity=".12"/>`}}
+else if(a.type=='arch'){const c=asp=='l'?4:3,w=W/c,rw=w*.36;b=`<rect width="${W}" height="${H}" fill="${p[0]}"/><rect y="${H*.72}" width="${W}" height="${H*.28}" fill="${p[2]}" opacity=".5"/>`;
+for(let i=0;i<c;i++){const x=i*w+w*.14,y=H*.2+R(0,H*.1);b+=`<path d="M${x} ${H}V${y+rw}A${rw} ${rw} 0 0 1 ${x+2*rw} ${y+rw}V${H}Z" fill="${p[3]}" opacity=".88"/><rect x="${x+2*rw}" y="${y+rw}" width="${w*.14}" height="${H}" fill="${p[1]}" opacity=".5"/>`}
+b+=`<polygon points="${W*.5},0 ${W*.85},0 ${W*.2},${H} ${-W*.15},${H}" fill="#fff" opacity=".16"/>`}
+else if(a.type=='min'){b=`<rect width="${W}" height="${H}" fill="${p[4]}"/><circle cx="${W*R(.35,.65)}" cy="${H*R(.3,.5)}" r="${W*.17}" fill="${p[3]}"/><rect y="${H*.72}" width="${W}" height="1.5" fill="${p[2]}"/><rect x="${W*.4}" y="${H*.8}" width="${W*.2}" height="1.5" fill="${p[1]}"/>`}
+else{d=`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p[2]}"/><stop offset=".5" stop-color="${p[3]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient>`;const cy=H*.62;b=`<rect width="${W}" height="${H}" fill="${p[0]}"/>`;
+for(let k=1;k<=7;k++)b+=`<circle cx="${W/2}" cy="${cy}" r="${k*W*.065}" fill="none" stroke="url(#${id})" stroke-width="${k%2?1:2.2}"/>`;
+b+=`<circle cx="${W/2}" cy="${cy}" r="${W*.07}" fill="url(#${id})"/><rect y="${cy}" width="${W}" height="${H-cy}" fill="${p[1]}"/><rect y="${cy}" width="${W}" height="1.5" fill="url(#${id})"/>`}
+return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs>${d}</defs>${b}</svg>`}
+
+const SC=SITE_CONTENT,CATS=SC.categories,TYPE={Photography:'land','Abstract Art':'abs',Nature:'land',Architecture:'arch','Digital Art':'spec',Experiments:'min'};
+window.__a={};SC.artworks.forEach(a=>{a.sec=Math.max(0,CATS.indexOf(a.category));a.seed=a.id;a.type=a.type||TYPE[a.category]||'abs';__a[a.id]=a});
+const art=(a,asp='p')=>a.image?`<img src="${a.image}" alt="${a.alt||a.title}" loading="lazy" onerror="this.outerHTML=svgArt(__a[${a.id}],'${asp}')">`:svgArt(a,asp);
+const masonry=l=>l.map((a,i)=>`<figure class="m reveal" data-a="${a.id}" tabindex="0" role="button" aria-label="View ${a.title}"><div class="mi">${art(a,['p','l','p','s'][i%4])}</div><figcaption><b>${a.title}</b><span>${a.category}</span></figcaption></figure>`).join('');
+const Viewer=(()=>{let list=[],i=0,el,last;
+function mk(){el=document.createElement('div');el.id='viewer';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Artwork viewer');
+el.innerHTML='<div class="vb"></div><button class="vx" aria-label="Close viewer">×</button><button class="vn vpv" aria-label="Previous artwork">‹</button><button class="vn vnx" aria-label="Next artwork">›</button><figure class="print vfig"></figure><div class="vinfo"></div>';document.body.append(el);
+el.querySelector('.vb').onclick=el.querySelector('.vx').onclick=close;el.querySelector('.vpv').onclick=()=>step(-1);el.querySelector('.vnx').onclick=()=>step(1)}
+function show(){const a=list[i],cs=SC.collections.filter(c=>c.artworkIds.includes(a.id)).map(c=>c.title).join(', ')||a.category;
+el.querySelector('.vfig').innerHTML=`<div class="vimg">${art(a,'p')}</div>`;
+el.querySelector('.vinfo').innerHTML=`<small>${a.category} · ${cs}</small><h2>${a.title}</h2><p>${a.description||''}</p><small>${i+1} / ${list.length}</small>`}
+function step(d){i=(i+d+list.length)%list.length;show()}
+function open(id,l){if(!el)mk();list=l&&l.length?l:SC.artworks;i=Math.max(0,list.findIndex(a=>a.id==id));last=document.activeElement;show();el.hidden=false;document.body.style.overflow='hidden';el.querySelector('.vx').focus()}
+function close(){el.hidden=true;document.body.style.overflow='';last&&last.focus()}
+addEventListener('keydown',e=>{if(!el||el.hidden)return;if(e.key=='Escape')close();if(e.key=='ArrowRight')step(1);if(e.key=='ArrowLeft')step(-1)});
+let x0=0;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(!el||el.hidden)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)step(d<0?1:-1)},{passive:true});
+return{open,close,isOpen:()=>!!el&&!el.hidden}})();
+</script>
+<script>
+/* Shared navigation + footer, generated from content.js. */
+(()=>{const SC=SITE_CONTENT,A=SC.artist,P=document.body.dataset.page,act=P=='collection'?'collections':P;
+const links=SC.nav.map(([t,h])=>`<a href="${h}" ${h.replace('.html','')==act||(act=='home'&&h=='index.html')?'aria-current="page"':''}>${t}</a>`).join('');
+const BP=window.BP=(()=>{const m=/^(.*?)\s+(studio)$/i.exec(A.brand||'');return m?[m[1],m[2]]:[A.brand,'']})(),LET=(A.name||A.brand||'A').trim()[0].toUpperCase();
+window.logoMark=(id,draw)=>`<svg viewBox="0 0 96 96" role="img" aria-label="${A.brand} logo"><defs><radialGradient id="lg${id}" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#34508a"/><stop offset="1" stop-color="#14264d"/></radialGradient></defs><circle cx="48" cy="48" r="44" fill="url(#lg${id})"/><circle class="${draw?'lgr':''}" pathLength="1" cx="48" cy="48" r="44" fill="none" stroke="#d9b866" stroke-width="2"/><circle class="${draw?'lgr lgr2':''}" pathLength="1" cx="48" cy="48" r="37" fill="none" stroke="#d9b866" stroke-width="1" opacity=".55"/><path class="${draw?'lgd':''}" pathLength="1" d="M28 69 L48 23 L68 69 M35.5 53 H60.5" fill="none" stroke="#e8cd84" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+window.logoWord=()=>`<span class="lg-t"><span class="lg-n">${BP[0]}</span>${BP[1]?`<span class="lg-s">${BP[1]}</span>`:''}</span>`;
+document.body.insertAdjacentHTML('afterbegin',`<a class="skip" href="#app">Skip to content</a><header id="nav"><a class="logo" href="index.html" aria-label="${A.brand} — home">${logoMark('n',0)}${logoWord()}</a><button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button><nav id="links" aria-label="Main">${links}</nav></header>`);
+const b=$('.burger'),l=$('#links');b.onclick=()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)};l.onclick=e=>{if(e.target.closest('a')){l.classList.remove('open');b.setAttribute('aria-expanded',false)}};
+document.body.insertAdjacentHTML('beforeend',`<footer id="foot"><b>${A.brand}</b><span>${A.tagline}</span><span>${Object.entries(A.social).map(([k,v])=>`<a href="${v}" target="_blank" rel="noopener">${k}</a>`).join(' · ')}</span><span>© ${new Date().getFullYear()} ${A.name}</span></footer>`);
+})();
+</script>
+<script>
+/* Page transitions, scroll reveals, parallax, loader. */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function Reveal(){$$('.reveal:not(.in)').forEach(e=>RM?e.classList.add('in'):io.observe(e))}
+if(!RM){const pe=()=>$$('[data-par]').forEach(e=>{e.style.transform=`translateY(${(e.getBoundingClientRect().top-innerHeight/2)*-.06}px)`});addEventListener('scroll',pe,{passive:true})}
+if(document.body.dataset.page=='home'){const A=SITE_CONTENT.artist,d=document.createElement('div');d.id='loader';d.setAttribute('role','img');d.setAttribute('aria-label',A.brand);d.innerHTML=`<div class="lg">${logoMark('l',1)}<div class="lgn">${BP[0].toUpperCase()}</div>${BP[1]?`<div class="lgs">${BP[1].toUpperCase()}</div>`:''}</div>`;document.body.append(d);setTimeout(()=>d.classList.add('done'),RM?100:3000);setTimeout(()=>d.remove(),4100)}
+</script>
+<script>
+/* Renders every page except the album from content.js. */
+function renderPage(P,Q){const SC=SITE_CONTENT,A=SC.artist,app=$('#app'),AW=SC.artworks,R={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img=(src,seed,type,sec,asp,alt)=>{const p=`svgArt({seed:${seed},type:'${type}',sec:${sec}},'${asp}')`;return src?`<img src="${src}" alt="${esc(alt||'')}" loading="lazy" onerror="this.outerHTML=${p}">`:eval(p)};
+const head=(t,s)=>`<header class="ph reveal"><h1>${t}</h1><p>${s}</p></header>`,ids=c=>c.artworkIds.map(i=>AW.find(a=>a.id==i)).filter(Boolean);
+const bind=l=>{app.onclick=e=>{const p=e.target.closest('[data-a]');if(p)Viewer.open(+p.dataset.a,l)};app.onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.a)e.target.click()}};
+R.home=()=>{const f=AW.filter(a=>a.featured),asp=['p','l','s'];app.innerHTML=`<section class="sec two reveal"><figure class="print tp"><div class="img p" data-par>${img(SC.about.photo,7,'land',0,'p','Portrait of '+A.name)}</div></figure><div><h2>${A.name}</h2><p class="lead">${A.bio}</p><a class="btn" href="portfolio.html">Explore the portfolio</a></div></section><section class="sec"><h2 class="st reveal">Featured work</h2><div class="feat">${f.map((a,i)=>`<figure class="print ${i%2?'pc':'tp'} reveal" data-a="${a.id}" style="--r:${i%2?1.5:-1.5}deg" tabindex="0" role="button" aria-label="View ${esc(a.title)}"><div class="img ${asp[i%3]}">${art(a,asp[i%3])}</div><figcaption><b>${a.title}</b><span>${a.category}</span></figcaption></figure>`).join('')}</div></section><section class="sec cta reveal"><p class="hand">Have a project in mind?</p><h2>Let’s make something together.</h2><a class="btn" href="contact.html">Get in touch</a></section>`;bind(f)};
+R.portfolio=()=>{app.innerHTML=head('Portfolio','Selected work across photography, abstraction and experiments.')+`<div class="filters" role="group" aria-label="Filter by category">${['All',...SC.categories].map((c,i)=>`<button aria-pressed="${!i}" data-c="${c}">${c}</button>`).join('')}</div><div class="mason" id="mz"></div>`;
+const draw=c=>{const l=c=='All'?AW:AW.filter(a=>a.category==c);$('#mz').innerHTML=masonry(l);bind(l);Reveal()};
+$('.filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x==b));draw(b.dataset.c)};draw('All')};
+R.collections=()=>{app.innerHTML=head('Collections','Curated series, each with its own mood.')+`<div class="cgrid">${SC.collections.map((c,k)=>`<a class="ccard reveal" href="collection.html?id=${c.id}"><figure class="print tp stack"><div class="img l">${img(c.cover,c.id*5,'abs',k%6,'l',c.title)}</div><figcaption><b>${c.title}</b><span>${ids(c).length} works</span></figcaption></figure><p>${c.description}</p></a>`).join('')}</div>`};
+R.collection=()=>{const c=SC.collections.find(x=>x.id==Q.get('id'))||SC.collections[0],l=ids(c);document.title=c.title+' — '+A.brand;app.innerHTML=head(c.title,c.description)+`<p class="count">${l.length} works</p><div class="mason">${masonry(l)}</div><p class="back"><a class="btn" href="collections.html">All collections</a></p>`;bind(l)};
+R.about=()=>{const o=SC.about;app.innerHTML=head('About',A.tagline)+`<div class="mag"><figure class="print tp reveal"><div class="img p">${img(o.photo,7,'land',0,'p','Portrait of '+A.name)}</div><figcaption><b>${A.name}</b></figcaption></figure><div class="cols reveal"><p class="lead drop">${o.intro}</p><h3>Philosophy</h3><p>${o.philosophy}</p><blockquote>${o.statement}</blockquote><h3>Inspiration</h3><p>${o.inspiration}</p><h3>Interests</h3><ul class="tags">${o.interests.map(i=>`<li>${i}</li>`).join('')}</ul></div></div><h2 class="st reveal">The workspace</h2><div class="ws">${o.workspace.map((w,i)=>`<figure class="print ${i%2?'pc':'tp'} reveal" style="--r:${i%2?2:-2}deg"><div class="img l">${img(w.image,30+i,'min',i+1,'l',w.caption)}</div><figcaption><b>${w.caption}</b></figcaption></figure>`).join('')}</div>`};
+R.process=()=>{app.innerHTML=head('Creative process','From first spark to final print.')+`<ol class="tl">${SC.process.map((p,i)=>`<li class="reveal"><div class="tx"><small>Step ${i+1}</small><h3>${p.title}</h3><p>${p.text}</p></div><figure class="print ${i%2?'pc':'tp'}" style="--r:${i%2?1.5:-1.5}deg"><div class="img l">${img(p.image,50+i,['abs','land','min','abs','arch','spec'][i%6],i,'l',p.title)}</div></figure></li>`).join('')}</ol>`};
+R.journal=()=>{const J=SC.journal,e=J.find(x=>x.slug==Q.get('post'));
+if(e){document.title=e.title+' — '+A.brand;app.innerHTML=`<article class="post"><a class="back" href="journal.html">← Journal</a><small>${e.date}</small><h1>${e.title}</h1><figure class="print tp"><div class="img l">${img(e.image,e.slug.length,'land',1,'l',e.title)}</div></figure>${e.body.map(p=>`<p>${p}</p>`).join('')}</article>`;return}
+app.innerHTML=head('Journal','Notes, experiments and stories from the studio.')+`<div class="jl">${J.map((e,i)=>`<a class="je reveal" href="journal.html?post=${e.slug}"><figure class="print ${i%2?'pc':'tp'}" style="--r:${i%2?1.2:-1.2}deg"><div class="img l">${img(e.image,i*7+2,'abs',i,'l',e.title)}</div></figure><div><small>${e.date}</small><h3>${e.title}</h3><p>${e.excerpt}</p></div></a>`).join('')}</div>`};
+R.contact=()=>{const C=SC.contact;app.innerHTML=head('Contact','Say hello, ask about a project, or propose a collaboration.')+`<div class="cwrap"><form id="cf" novalidate class="reveal"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Subject<select name="subject">${C.subjects.map(s=>`<option>${s}</option>`).join('')}</select></label><label>Message<textarea name="message" rows="6" required></textarea></label><button class="btn" type="submit">Send message</button><p id="fs" role="status" aria-live="polite"></p></form><aside class="reveal"><p class="hand">or write directly</p><a class="big" href="mailto:${A.email}">${A.email}</a><ul class="soc">${Object.entries(A.social).map(([k,v])=>`<li><a href="${v}" target="_blank" rel="noopener">${k}</a></li>`).join('')}</ul></aside></div>`;
+const f=$('#cf'),fs=$('#fs'),say=(m,ok)=>{fs.textContent=m;fs.className=ok?'ok':'err'};
+f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+if(!d.name.trim())return say('Please enter your name.');if(!/^\S+@\S+\.\S+$/.test(d.email))return say('Please enter a valid email address.');if(d.message.trim().length<10)return say('Please write a message of at least 10 characters.');
+if(!C.formEndpoint)return say('This form isn’t connected to a service yet, so nothing was sent. Please email '+A.email+' directly. (Site owner: set contact.formEndpoint in content.js.)');
+try{const r=await fetch(C.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});if(!r.ok)throw 0;f.reset();say('Thank you. Your message has been sent.',1)}catch{say('Sending failed. Please try again or email '+A.email+'.')}}};
+document.title=({home:'',portfolio:'Portfolio — ',collections:'Collections — ',about:'About — ',process:'Process — ',journal:'Journal — ',contact:'Contact — '}[P]||'')+A.brand;
+(R[P]||(()=>{}))();Reveal();}
+</script>
+<script>
+/* Single-file router: old page links (portfolio.html, collection.html?id=2 ...) become #/portfolio, #/collection?id=2 ... */
+const PAGES=['home','portfolio','collections','collection','about','process','journal','contact'];
+function toHash(h){const m=/^(?:\.\/)?([\w-]+)\.html(\?[^#]*)?$/.exec(h||'');if(!m)return null;return '#/'+(m[1]=='index'?'':m[1])+(m[2]||'')}
+function fixLinks(){$$('a[href]').forEach(a=>{const h=toHash(a.getAttribute('href'));if(h)a.setAttribute('href',h)})}
+function parseRoute(){const[p,q]=location.hash.replace(/^#\/?/,'').split('?');const P=PAGES.includes(p)?p:'home';return{P,Q:new URLSearchParams(q||'')}}
+function route(first){const h=location.hash;if(h&&!h.startsWith('#/'))return;const{P,Q}=parseRoute();
+if(Viewer.isOpen())Viewer.close();document.body.dataset.page=P;$('.scene').hidden=P!='home';renderPage(P,Q);fixLinks();
+const act=P=='collection'?'collections':P,cur='#/'+(act=='home'?'':act);$$('#links a').forEach(a=>a.getAttribute('href')==cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(!first){scrollTo(0,0);if(P=='home')dispatchEvent(new Event('resize'))}}
+addEventListener('hashchange',()=>{if(location.hash&&!location.hash.startsWith('#/'))return;if(RM)return route();document.body.classList.add('leave');setTimeout(()=>{route();requestAnimationFrame(()=>document.body.classList.remove('leave'))},380)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;if(a.classList.contains('skip')){e.preventDefault();$('#app').setAttribute('tabindex','-1');$('#app').focus();return}
+const h=toHash(a.getAttribute('href'));if(h&&!a.target&&!e.metaKey&&!e.ctrlKey){e.preventDefault();location.hash=h}},true);
+</script>
+<script>document.getElementById("sh").textContent=SITE_CONTENT.artist.brand;document.getElementById("st").textContent=SITE_CONTENT.artist.tagline</script>
+<script>
+/* The physical album. Pages are generated from content.js (collections -> chapters). */
+(()=>{const A=SITE_CONTENT.artist,AW=SITE_CONTENT.artworks,COL=SITE_CONTENT.collections,book=$('#book'),tilt=$('#tilt'),stage=$('#stage');
+let s=0,n=0,max=0,mob=false,leaves=[],tok=0,moved=false;
+const byId=id=>AW.find(a=>a.id==id),R=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+const fig=(a,asp,w,rot,cls='')=>`<figure class="print ${cls}" data-a="${a.id}" data-asp="${asp}" style="--w:${w}%;--r:${rot}deg" tabindex="0" role="button" aria-label="View ${a.title}">${a.note?`<i class="note">${a.note}</i>`:''}<div class="img ${asp}">${art(a,asp)}</div><figcaption><b>${a.title}</b><span>${a.category}</span></figcaption></figure>`;
+const L=[0,x=>fig(x[0],'p',74,-.8,'tp'),x=>fig(x[0],'l',68,-1.6,'pc')+fig(x[1],'p',42,2,'tp rt'),x=>fig(x[0],'l',66,1,'tp')+`<div class="row">${fig(x[1],'s',44,-2,'pc')}${fig(x[2],'s',44,2,'tp')}</div>`];
+const C=[null,{sec:0,h:`<p class="quote">“${SITE_CONTENT.about.quote}”</p><p class="hand">— ${A.name}</p>`}],starts=[];
+COL.forEach((c,k)=>{const sec=k%6;starts.push(C.length);C.push({sec,dv:1,h:`<div class="dvi"><small>Collection ${R[k]}</small><div class="rn">${R[k]}</div><h2>${c.title}</h2><hr><p>${c.description}</p></div>`});
+const l=c.artworkIds.map(byId).filter(Boolean),p=[1,2,3,2];let i=0;for(let j=0;i<l.length;j++){const g=l.slice(i,i+p[j%4]);i+=g.length;C.push({sec,h:L[g.length](g)})}});
+C[0]={sec:0,h:`<h3 class="ct">Contents</h3><ol class="toc">${starts.map((st,k)=>`<li data-go="${st}" tabindex="0"><span>${R[k]}</span><em>${COL[k].title}</em><u></u><b>${st+1}</b></li>`).join('')}</ol><p class="hand">${A.tagline}</p>`};
+C.push({sec:0,h:`<h3 class="ct">About this album</h3><p class="body">${SITE_CONTENT.about.intro}</p><p class="hand">— ${A.name}</p>`});
+if((C.length+1)%2==0)C.push({sec:0,h:''});
+C.push({sec:0,dv:1,h:`<div class="dvi"><div class="rn">~</div><h2>Thank you</h2><hr><p>Let’s make something together.</p><a class="lnk" href="contact.html">Get in touch</a><button class="lnk" data-act="first">Back to the first page</button></div>`});
+function build(){mob=matchMedia('(max-width:760px)').matches;book.innerHTML='';
+const fc=(h,sd,c='')=>`<div class="face ${sd} ${c}">${h}</div>`,pgH=i=>{const p=C[i];return`<div class="pg t${p.sec} ${p.dv?'dv':''}">${p.h}${p.dv?'':`<span class="pn">${i+1}</span>`}</div>`},blank='<div class="pg t0"></div>';
+const cov=`<div class="emb">${A.name[0]}</div><h1>${A.brand.replace(' ','<br>')}</h1><p>${A.tagline}</p>`;
+const L=[[fc(cov,'f','cover'),fc(mob?blank:pgH(0),'b')]];
+if(mob)C.forEach((_,i)=>L.push([fc(pgH(i),'f'),fc(blank,'b')]));else for(let k=1;2*k<C.length;k++)L.push([fc(pgH(2*k-1),'f'),fc(pgH(2*k),'b')]);
+n=L.length;max=mob?n-1:n;
+book.insertAdjacentHTML('beforeend','<div class="bd l"></div><div class="bd r"><i>FIN</i></div><div class="stk l"></div><div class="stk r"></div>');
+leaves=L.map(x=>{const el=document.createElement('div');el.className='leaf';el.innerHTML=x[0]+x[1];book.appendChild(el);return el});
+book.insertAdjacentHTML('beforeend','<div class="rib" data-go="0" title="Back to the index"></div>');
+book.classList.add('nt');leaves.forEach(l=>l.style.transition='none');apply(false);requestAnimationFrame(()=>requestAnimationFrame(()=>leaves.forEach(l=>l.style.transition='')))}
+function apply(anim){leaves.forEach((el,i)=>{const f=i<s,was=el.classList.contains('fl');el.classList.toggle('fl',f);el.dataset.z=f?i+1:n-i;
+if(f!==was&&anim){el.classList.add('tn');el.style.zIndex=300;clearTimeout(el._t);el._t=setTimeout(()=>{el.classList.remove('tn');el.style.zIndex=el.dataset.z},1150)}else if(!el.classList.contains('tn'))el.style.zIndex=el.dataset.z});
+book.classList.toggle('open',s>0);book.classList.toggle('end',!mob&&s>=n);stage.classList.toggle('o',s>0);
+book.style.transform=`translateX(${mob||s==0?-25:0}%)`;book.style.setProperty('--rem',n-s);book.style.setProperty('--fl',s);
+$('#ct').textContent=s==0?'Cover':`${mob?'Page':'Spread'} ${s} of ${max}`;$('#pv').disabled=s==0;$('#nx').disabled=s>=max}
+async function go(t){t=Math.max(0,Math.min(max,t));const k=++tok;while(s!==t&&k===tok){s+=Math.sign(t-s);apply(true);if(s!==t)await new Promise(r=>setTimeout(r,150))}}
+const goPage=i=>go(mob?i+1:(i%2?(i+1)/2:i/2+1));
+
+book.addEventListener('click',e=>{if(moved||e.target.closest('a'))return;const pr=e.target.closest('.print');if(pr)return Viewer.open(+pr.dataset.a);
+const g=e.target.closest('[data-go]');if(g)return goPage(+g.dataset.go);if(e.target.closest('[data-act=first]'))return goPage(0);
+const f=e.target.closest('.face');if(!f)return;if(s==0)return go(1);
+if(mob){const r=f.getBoundingClientRect();return go(e.clientX<r.left+r.width*.3?s-1:s+1)}go(f.classList.contains('f')?s+1:s-1)});
+book.addEventListener('keydown',e=>{if(e.key=='Enter'){const t=e.target.closest('.print,[data-go]');if(t)t.click()}});
+$('#nx').onclick=()=>go(s+1);$('#pv').onclick=()=>go(s-1);$('#ix').onclick=()=>goPage(0);
+addEventListener('keydown',e=>{if(document.body.dataset.page!='home'||Viewer.isOpen()||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key=='ArrowRight')go(s+1);if(e.key=='ArrowLeft')go(s-1)});
+let x0=0;stage.addEventListener('pointerdown',e=>{x0=e.clientX;moved=false});
+stage.addEventListener('pointerup',e=>{const dx=e.clientX-x0;if(Math.abs(dx)>45){moved=true;go(dx<0?s+1:s-1);setTimeout(()=>moved=false,50)}});
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,cv=$('#dust'),cx=cv.getContext('2d');let mx=0,my=0,z=1,Wd,Hd;
+const ps=[...Array(26)].map(()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.5+.4,v:Math.random()*.0008+.0002,p:Math.random()*6}));
+const rs=()=>{Wd=cv.width=cv.clientWidth;Hd=cv.height=cv.clientHeight};rs();addEventListener('resize',rs);
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+if(!rm)(function loop(t){z+=((s>0?1.07:1)-z)*.04;tilt.style.transform=`rotateX(${17-my*3+Math.sin(t/3500)*.8}deg) rotateY(${mx*5+Math.sin(t/5200)*1.4}deg) scale(${z})`;
+cx.clearRect(0,0,Wd,Hd);cx.fillStyle='rgba(255,236,200,.35)';ps.forEach(p=>{p.y-=p.v;p.x+=Math.sin(t/2000+p.p)*.0004;if(p.y<0)p.y=1;cx.beginPath();cx.arc(p.x*Wd,p.y*Hd,p.r,0,7);cx.fill()});requestAnimationFrame(loop)})(0);
+else tilt.style.transform='rotateX(17deg)';
+let was=matchMedia('(max-width:760px)').matches;
+addEventListener('resize',()=>{const m=matchMedia('(max-width:760px)').matches;if(m!==was){was=m;const i=s==0?-1:(mob?s-1:2*s-1);build();s=i<0?0:Math.min(max,mob?i+1:(i%2?(i+1)/2:i/2+1));apply(false)}});
+build();})();
+</script>
+<script>route(true);</script>
+</body></html>
